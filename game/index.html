@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Lantern Moth</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #050712;
+      color: #f4f7ff;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    #game {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      cursor: none;
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      pointer-events: auto;
+      z-index: 10;
+      transition: opacity 0.25s ease;
+    }
+    .overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .panel {
+      width: min(440px, 92vw);
+      padding: 30px 26px 28px;
+      border-radius: 24px;
+      background: rgba(9, 12, 28, 0.84);
+      border: 1.5px solid rgba(255, 204, 92, 0.38);
+      box-shadow:
+        0 0 42px rgba(255, 179, 71, 0.18),
+        0 0 80px rgba(72, 232, 255, 0.12),
+        inset 0 0 24px rgba(255, 204, 92, 0.06);
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      margin-bottom: 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #6df2ff;
+      background: rgba(109, 242, 255, 0.1);
+      border: 1px solid rgba(109, 242, 255, 0.35);
+    }
+    h1 {
+      font-size: clamp(32px, 7vw, 44px);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #ffe38f;
+      text-shadow:
+        0 0 14px rgba(255, 204, 92, 0.8),
+        0 0 34px rgba(255, 145, 56, 0.45);
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #b7c4e6;
+      margin-bottom: 20px;
+    }
+    .legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 24px;
+      text-align: left;
+    }
+    .legend-item {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: #dbe4ff;
+    }
+    .legend-item strong {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .c-gold { color: #ffd466; }
+    .c-cyan { color: #6ef3ff; }
+    .c-pink { color: #ff69b4; }
+    .c-red  { color: #ff5874; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0 24px;
+    }
+    .stat-box {
+      padding: 12px 8px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .stat-label {
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #93a3cb;
+      margin-bottom: 4px;
+    }
+    .stat-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffe38f;
+      text-shadow: 0 0 12px rgba(255, 204, 92, 0.55);
+    }
+    .neon-btn {
+      width: 100%;
+      padding: 15px 22px;
+      border: none;
+      border-radius: 16px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #0b0e1d;
+      background: linear-gradient(135deg, #ffe27a 0%, #ff9f43 100%);
+      box-shadow:
+        0 0 24px rgba(255, 196, 86, 0.55),
+        0 0 48px rgba(255, 145, 56, 0.25);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+    .neon-btn:hover {
+      transform: translateY(-1px) scale(1.015);
+      box-shadow:
+        0 0 32px rgba(255, 210, 102, 0.78),
+        0 0 60px rgba(255, 145, 56, 0.4);
+    }
+    .neon-btn:active {
+      transform: scale(0.98);
+    }
+    .hint {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #7d8db5;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="titleOverlay" class="overlay">
+    <div class="panel">
+      <div class="badge">60s Arcade Survival</div>
+      <h1>Lantern Moth</h1>
+      <p class="subtitle">
+        Guide a glowing lantern through the twilight woods. A shimmering moth follows your light.
+      </p>
+      <div class="legend">
+        <div class="legend-item">
+          <strong class="c-gold">Move Lantern</strong>
+          Mouse, touch, or Arrow / WASD keys
+        </div>
+        <div class="legend-item">
+          <strong class="c-cyan">Catch Orbs</strong>
+          Chain pollen orbs fast for x2–x8 combos
+        </div>
+        <div class="legend-item">
+          <strong class="c-red">Dodge Bats</strong>
+          3 lives — watch the red edge warnings
+        </div>
+        <div class="legend-item">
+          <strong class="c-pink">60 Seconds</strong>
+          Score as high as you can before dawn
+        </div>
+      </div>
+      <button id="startBtn" class="neon-btn" type="button">Light the Lantern</button>
+      <div class="hint">Press Space or Enter to begin</div>
+    </div>
+  </div>
+
+  <div id="gameOverOverlay" class="overlay hidden">
+    <div class="panel">
+      <div class="badge" id="overBadge">Run Complete</div>
+      <h1 id="overTitle">Light Faded</h1>
+      <p class="subtitle" id="overSubtitle">The night woods grew dark.</p>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Score</div>
+          <div class="stat-value" id="finalScore">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Best Combo</div>
+          <div class="stat-value" id="finalCombo">x0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Orbs</div>
+          <div class="stat-value" id="finalOrbs">0</div>
+        </div>
+      </div>
+      <button id="restartBtn" class="neon-btn" type="button">Play Again</button>
+      <div class="hint">Press Space, Enter, or R to restart</div>
+    </div>
+  </div>
+
+  <script src="./game.js"></script>
+</body>
+</html>
