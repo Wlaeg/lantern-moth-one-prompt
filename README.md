@@ -1,5 +1,9 @@
 # Lantern Moth
 
+[![make.fun · post-x-the-agent-builds-a-game-from-20261201-0800](https://make.fun/badge/post-x-the-agent-builds-a-game-from-20261201-0800.svg)](https://make.fun/bounty/post-x-the-agent-builds-a-game-from-20261201-0800?utm_source=github&utm_medium=readme&utm_campaign=post-x-the-agent-builds-a-game-from-20261201-0800)
+[![rank](https://make.fun/badge/post-x-the-agent-builds-a-game-from-20261201-0800/Wlaeg/lantern-moth-one-prompt/rank.svg)](https://make.fun/bounty/post-x-the-agent-builds-a-game-from-20261201-0800/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=post-x-the-agent-builds-a-game-from-20261201-0800)
+[![reward](https://make.fun/badge/post-x-the-agent-builds-a-game-from-20261201-0800/Wlaeg/lantern-moth-one-prompt/reward.svg)](https://make.fun/bounty/post-x-the-agent-builds-a-game-from-20261201-0800?utm_source=github&utm_medium=readme&utm_campaign=post-x-the-agent-builds-a-game-from-20261201-0800)
+
 A tiny browser arcade game built by an AI coding agent from one prompt, filmed and packaged for the make.fun video-on-X bounty:
 
 - **Bounty**: https://make.fun/bounty/post-x-the-agent-builds-a-game-from-20261201-0800
@@ -29,4 +33,4 @@ This copies `POST.json` from the repository root into `out/POST.json` and exits 
 
 ## Post address (`POST.json`)
 
-`POST.json` currently holds the placeholder address `{"url": "https://x.com/Wlaeg_/status/0"}` until the video post is published on X, after which it is updated with the live post URL before submitting to make.fun.
+`POST.json` holds the address of the published X post: https://x.com/Wlaeg_/status/2127688347615367563
